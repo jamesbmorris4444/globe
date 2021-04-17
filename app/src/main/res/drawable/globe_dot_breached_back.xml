@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#00000000" />
+        </shape>
+    </item>
+    <item
+        android:top="@dimen/globe_dot_bounding_size"
+        android:left="@dimen/globe_dot_bounding_size"
+        android:right="@dimen/globe_dot_bounding_size"
+        android:bottom="@dimen/globe_dot_bounding_size">
+        <shape android:shape="oval">
+            <solid android:color="@color/breach_red_light" />
+            <size
+                android:width="@dimen/globe_dot_visible_size"
+                android:height="@dimen/globe_dot_visible_size"/>
+        </shape>
+    </item>
+</layer-list>

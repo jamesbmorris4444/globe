@@ -1,6 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#6200EE</color>
-    <color name="colorPrimaryDark">#3700B3</color>
-    <color name="colorAccent">#03DAC5</color>
+    <color name="colorPrimary">#008577</color>
+    <color name="colorPrimaryDark">#00574B</color>
+    <color name="colorAccent">#D81B60</color>
+
+    <color name="blue">#0033a0</color>
+    <color name="capsule_text_gray">#6b7789</color>
+    <color name="gray1">#eaedef</color>
+    <color name="green1">#008000</color>
+    <color name="bluePlaceHolder">#2f3847</color>
+    <color name="grayPlaceHolder">#e3e9ed</color>
+    <color name="black1">#de000000</color>
+    <color name="gray2">#4e5969</color>
+    <color name="black_light">#345354</color>
+    <color name="green2">#95D600</color>
+    <color name="lochmara">#0078D4</color>
+    <color name="curiousBlue">#1490DF</color>
+    <color name="deepSapphire">#0A2767</color>
+    <color name="veniceBlue">#064A8C</color>
+    <color name="scienceBlue">#0364B8</color>
+    <color name="malibu">#50D9FF</color>
+    <color name="pictonBlue">#28A8EA</color>
+    <color name="grayPlaceHolderLight">#f3f6f9</color>
+    <color name="darkBlue">#0033a0</color>
+    <color name="dark_red">#cf102d</color>
+    <color name="grey_dark">#c8ccce</color>
+    <color name="grey_light">#d4d8da</color>
+    <color name="breach_red">#CF102D</color>
+    <color name="recent_green">#008000</color>
+    <color name="filled_blue">#0033A0</color>
+    <color name="breach_red_light">#66CF102D</color>
+    <color name="recent_green_light">#66008000</color>
+    <color name="filled_blue_light">#660033A0</color>
+    <color name="filler_gray">#c8ccce</color>
+    <color name="filler_gray_light">#66c8ccce</color>
+    <color name="pink">#fdedf6</color>
+    <color name="color_email_registration_permission">#2f3847</color>
+    <color name="popup_background_color">#fafafa</color>
+    <color name="white">#ffffff</color>
 </resources>

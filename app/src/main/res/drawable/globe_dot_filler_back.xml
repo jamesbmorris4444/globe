@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid
+        android:color="@color/filler_gray_light"/>
+    <size
+        android:width="@dimen/globe_dot_unseen_size"
+        android:height="@dimen/globe_dot_unseen_size"/>
+</shape>

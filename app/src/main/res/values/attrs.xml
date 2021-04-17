@@ -1,0 +1,13 @@
+<resources>
+    <declare-styleable name="GlobeView">
+        <attr name="numberOfDots" format="integer" />
+        <attr name="filledDrawable" format="integer" />
+        <attr name="emptyDrawable" format="integer" />
+        <attr name="breachedDrawable" format="integer" />
+        <attr name="recentDrawable" format="integer" />
+        <attr name="unseenDrawable" format="integer" />
+        <attr name="breachedPopupDrawable" format="integer" />
+        <attr name="recentPopupDrawable" format="integer" />
+        <attr name="filledPopupDrawable" format="integer" />
+    </declare-styleable>
+</resources>

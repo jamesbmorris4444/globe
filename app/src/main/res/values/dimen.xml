@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="size_4_8dp">4.8dp</dimen>
+    <dimen name="size_9_2dp">9.2dp</dimen>
+    <dimen name="size_43dp">43dp</dimen>
+    <dimen name="size_345dp">345.8dp</dimen>
+    <dimen name="progressWidth">10.0</dimen>
+
+    <dimen name="size_280dp">280dp</dimen>
+    <dimen name="size_20sp">20sp</dimen>
+
+    <!--    Unsubscribe/Deactivate popup height and width-->
+    <dimen name="size_208dp">208dp</dimen>
+    <dimen name="size_65dp">65dp</dimen>
+
+    <dimen name="text_size_13sp">13sp</dimen>
+    <dimen name="header_height">32dp</dimen>
+    <dimen name="size_88dp">88dp</dimen>
+    <dimen name="size_94dp">94dp</dimen>
+
+    <!--  Globe View entries -->
+    <dimen name="globe_dot_visible_size">9dp</dimen>
+    <dimen name="globe_dot_bounding_size">10dp</dimen>
+    <dimen name="globe_dot_unseen_size">8dp</dimen>
+    <dimen name="globe_bottom_divider_margin_top">5dp</dimen>
+    <dimen name="globe_select_a_dot_margin_top">5dp</dimen>
+    <dimen name="globe_first_char_margin_top">5dp</dimen>
+    <dimen name="globe_standard_margin_start">20dp</dimen>
+    <dimen name="globe_divider_height">1dp</dimen>
+    <dimen name="globe_zero_dp">0dp</dimen>
+    <dimen name="globe_globe_view_text_size">22sp</dimen>
+    <dimen name="globe_first_char_text_size">18sp</dimen>
+    <dimen name="globe_select_a_dot_text_size">16sp</dimen>
+
+
+    <dimen name="size_0_2dp">0.2dp</dimen>
+    <item name="chips_elevation" format="float" type="dimen">12.0</item>
+    <item name="header_chips_elevation" format="float" type="dimen">14.0</item>
+    <item name="chips_stroke" format="float" type="dimen">2.0</item>
+
+    <!-- Manage Emails Activity dimens -->
+    <dimen name="size_139dp">139dp</dimen>
+
+</resources>
