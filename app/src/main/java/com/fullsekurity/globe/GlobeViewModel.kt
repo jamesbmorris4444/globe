@@ -12,7 +12,6 @@ import android.view.ViewTreeObserver.OnGlobalLayoutListener
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
-import androidx.databinding.ObservableField
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -93,13 +92,10 @@ class GlobeViewModel(val callbacks: Callbacks) : AndroidViewModel(callbacks.fetc
     private lateinit var globeDataList: MutableList<GlobeModel>
     private lateinit var resultDataList: ArrayList<Result>
     var scrollToPositionOffset: Int = 0
-    lateinit var randomToSortedMap: IntArray
-    lateinit var sortedToRandomMap: ArrayList<Int>
     private lateinit var imageViewPopup: ImageView
     private val moveToCenterSemaphore: Semaphore = Semaphore(1)
     private var cyclesObserved = INITIAL_GLOBE_ANIMATION_CYCLES
     private lateinit var animationQueue: Array<MutableList<GlobeAnimationQueueEntry>>
-    val firstCharText: ObservableField<String> = ObservableField("")
 
     init {
         val xyLocation: IntArray = intArrayOf(0, 0)
@@ -138,7 +134,7 @@ class GlobeViewModel(val callbacks: Callbacks) : AndroidViewModel(callbacks.fetc
         val breachesAndRecentsList: ArrayList<Result> = arrayListOf()
         for (i in resultDataList.size - 1 downTo MAX_NUMBER_OF_ACCOUNTS_IN_GLOBE) {
             val temp = resultDataList[i]
-            if (temp.isBreaches || temp.isRecent) {
+            if (temp.isRed || temp.isGreen) {
                 breachesAndRecentsList.add(0, temp)
             }
         }
@@ -192,29 +188,6 @@ class GlobeViewModel(val callbacks: Callbacks) : AndroidViewModel(callbacks.fetc
     }
 
     /**
-     * Set the single character text value at the top of the horizontal list at a given integer position
-     */
-    fun setFirstCharText(position: Int) {
-        val title = (dots[sortedToRandomMap[position]].tag as GlobeModel).result.title
-        if (title.isEmpty()) {
-            firstCharText.set("-")
-        } else {
-            firstCharText.set(title.substring(0, 1))
-        }
-    }
-
-    /**
-     * Set the single character text value at the top of the horizontal list from a given string
-     */
-    fun setFirstCharText(title: String) {
-        if (title.isEmpty()) {
-            firstCharText.set("-")
-        } else {
-            firstCharText.set(title.substring(0, 1))
-        }
-    }
-
-    /**
      * Touch event handler
      */
     override fun onTouch(view: View, ev: MotionEvent): Boolean {
@@ -261,7 +234,6 @@ class GlobeViewModel(val callbacks: Callbacks) : AndroidViewModel(callbacks.fetc
         val initializers = get3DInitializers()
         val p1 = initializers.first
         val p2 = initializers.second
-
         for (index in 0 until totalRealDots) {
             val triple = get3DCoordinate(index, p1, p2)
             val x = triple.first * radius
@@ -307,7 +279,6 @@ class GlobeViewModel(val callbacks: Callbacks) : AndroidViewModel(callbacks.fetc
                             // clear the last dot clicked here
                         }
                         lastImageViewClicked = imageView
-                        setFirstCharText(randomToSortedMap[index])
                     } else {
                         lastGestureX = 0.0f
                         lastGestureY = 0.0f
@@ -335,14 +306,6 @@ class GlobeViewModel(val callbacks: Callbacks) : AndroidViewModel(callbacks.fetc
         (callbacks.globeView() as ViewGroup).addView(imageView)
     }
 
-
-    /**
-     * This method moves the dot at sortedToRandomMap[index] to the center of the screen.
-     * Called from GlobalListFragment when the user scrolls an element in the bottoms horizontal list.
-     */
-    fun movePointToCenterUsingMap(index: Int) {
-        moveToCenter(sortedToRandomMap[index])
-    }
 
     /**
      * This method does globe rotation to move the dot at index to the center of the screen and displays the imageView popup.
@@ -394,10 +357,10 @@ class GlobeViewModel(val callbacks: Callbacks) : AndroidViewModel(callbacks.fetc
         imageViewPopup.x = offsetForScreenCoordinates().first - convertDpToPixels(X_AXIS_TRANSFORMATION_FOR_POPUP_IN_DIP)
         imageViewPopup.y = offsetForScreenCoordinates().second - convertDpToPixels(Y_AXIS_TRANSFORMATION_FOR_POPUP_IN_DIP)
         val drawableRes = when {
-            (dots[index].tag as GlobeModel).result.isBreaches -> {
+            (dots[index].tag as GlobeModel).result.isRed -> {
                 breachedPopup
             }
-            (dots[index].tag as GlobeModel).result.isRecent -> {
+            (dots[index].tag as GlobeModel).result.isGreen -> {
                 recentPopup
             }
             else -> {
@@ -474,10 +437,10 @@ class GlobeViewModel(val callbacks: Callbacks) : AndroidViewModel(callbacks.fetc
             dotFiller
         } else {
             when {
-                (imageView.tag as GlobeModel).result.isBreaches -> {
+                (imageView.tag as GlobeModel).result.isRed -> {
                     dotBreached
                 }
-                (imageView.tag as GlobeModel).result.isRecent -> {
+                (imageView.tag as GlobeModel).result.isGreen -> {
                     dotRecent
                 }
                 else -> {
@@ -507,10 +470,10 @@ class GlobeViewModel(val callbacks: Callbacks) : AndroidViewModel(callbacks.fetc
                 R.drawable.globe_dot_filler_back
             } else {
                 when {
-                    (imageView.tag as GlobeModel).result.isBreaches -> {
+                    (imageView.tag as GlobeModel).result.isRed -> {
                         R.drawable.globe_dot_breached_back
                     }
-                    (imageView.tag as GlobeModel).result.isRecent -> {
+                    (imageView.tag as GlobeModel).result.isGreen -> {
                         R.drawable.globe_dot_recent_back
                     }
                     else -> {

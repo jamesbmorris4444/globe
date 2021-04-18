@@ -36,8 +36,14 @@ class MainActivity : AppCompatActivity(), Callbacks {
 
     private fun createResultList() {
         receivedData = arrayListOf()
-        for (index in 0 until 50) {
-            receivedData.add(Result())
+        for (index in 0 until 20) {
+            receivedData.add(Result(isRed = true))
+        }
+        for (index in 0 until 40) {
+            receivedData.add(Result(isGreen = true))
+        }
+        for (index in 0 until 40) {
+            receivedData.add(Result(isRed = false, isGreen = false))
         }
     }
 
