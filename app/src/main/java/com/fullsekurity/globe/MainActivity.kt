@@ -17,7 +17,7 @@ class MainActivity : AppCompatActivity(), Callbacks {
 
     lateinit var globeViewModel: GlobeViewModel
     private lateinit var activityGlobeViewBinding: ActivityMainBinding
-    private lateinit var receivedData: ArrayList<Result>
+    private lateinit var receivedData: ArrayList<DotData>
     private var pendingBreachResolution = false
     private var accountIdForResolution: Int = 0
     private var breachIdForResolution: Int = 0
@@ -37,13 +37,13 @@ class MainActivity : AppCompatActivity(), Callbacks {
     private fun createResultList() {
         receivedData = arrayListOf()
         for (index in 0 until 20) {
-            receivedData.add(Result(isRed = true))
+            receivedData.add(DotData(isRed = true))
         }
         for (index in 0 until 40) {
-            receivedData.add(Result(isGreen = true))
+            receivedData.add(DotData(isGreen = true))
         }
         for (index in 0 until 40) {
-            receivedData.add(Result(isRed = false, isGreen = false))
+            receivedData.add(DotData(isRed = false, isGreen = false))
         }
     }
 
@@ -88,7 +88,7 @@ class MainActivity : AppCompatActivity(), Callbacks {
     /**
      * Return the reference to the data received from List View scan results
      */
-    override fun receivedData(): ArrayList<Result> = receivedData
+    override fun receivedData(): ArrayList<DotData> = receivedData
 
     override fun getBreachResolutionDetails(): Triple<Boolean, Int, Int> {
         return Triple(pendingBreachResolution, accountIdForResolution, breachIdForResolution)
@@ -104,7 +104,7 @@ interface Callbacks {
     fun fetchRootView(): View
     fun globeView(): GlobeView
     fun globeViewModel(): GlobeViewModel
-    fun receivedData(): ArrayList<Result>
+    fun receivedData(): ArrayList<DotData>
     fun getBreachResolutionDetails(): Triple<Boolean, Int, Int>
     fun setPendingResolution(pending: Boolean)
 }

@@ -90,7 +90,7 @@ class GlobeViewModel(val callbacks: Callbacks) : AndroidViewModel(callbacks.fetc
     private var scaleFactor = GLOBE_SCALE_FACTOR
     private val globe3DTransform = Globe3DTransform()
     private lateinit var globeDataList: MutableList<GlobeModel>
-    private lateinit var resultDataList: ArrayList<Result>
+    private lateinit var dotDataDataList: ArrayList<DotData>
     var scrollToPositionOffset: Int = 0
     private lateinit var imageViewPopup: ImageView
     private val moveToCenterSemaphore: Semaphore = Semaphore(1)
@@ -125,33 +125,33 @@ class GlobeViewModel(val callbacks: Callbacks) : AndroidViewModel(callbacks.fetc
         }
     }
 
-    private fun getSampleList(rawApiList: ArrayList<Result>) {
+    private fun getSampleList(rawApiList: ArrayList<DotData>) {
         // rawApiList is raw data from API, not sorted or randomized
-        resultDataList = rawApiList
+        dotDataDataList = rawApiList
 
         // Restrict account dots on the globe to MAX_NUMBER_OF_ACCOUNTS_IN_GLOBE
         // Does not sort or randomize the list
-        val breachesAndRecentsList: ArrayList<Result> = arrayListOf()
-        for (i in resultDataList.size - 1 downTo MAX_NUMBER_OF_ACCOUNTS_IN_GLOBE) {
-            val temp = resultDataList[i]
+        val breachesAndRecentsList: ArrayList<DotData> = arrayListOf()
+        for (i in dotDataDataList.size - 1 downTo MAX_NUMBER_OF_ACCOUNTS_IN_GLOBE) {
+            val temp = dotDataDataList[i]
             if (temp.isRed || temp.isGreen) {
                 breachesAndRecentsList.add(0, temp)
             }
         }
-        for (i in resultDataList.size - 1 downTo MAX_NUMBER_OF_ACCOUNTS_IN_GLOBE - breachesAndRecentsList.size) {
-            resultDataList.removeAt(i)
+        for (i in dotDataDataList.size - 1 downTo MAX_NUMBER_OF_ACCOUNTS_IN_GLOBE - breachesAndRecentsList.size) {
+            dotDataDataList.removeAt(i)
         }
-        resultDataList.addAll(breachesAndRecentsList)
+        dotDataDataList.addAll(breachesAndRecentsList)
 
-        randomizeList(resultDataList)
+        randomizeList(dotDataDataList)
 
-        globeDataList = resultDataList.map { (GlobeModel(result = it)) } as ArrayList<GlobeModel>
+        globeDataList = dotDataDataList.map { (GlobeModel(dotData = it)) } as ArrayList<GlobeModel>
         dots = mutableListOf()
         (callbacks.globeView() as ViewGroup).removeAllViews()
         totalFillerDots = MAX_NUMBER_OF_ACCOUNTS_IN_GLOBE - globeDataList.size
         totalRealDots = globeDataList.size
         totalNumberOfGlobeDots = MAX_NUMBER_OF_ACCOUNTS_IN_GLOBE
-        val globeModel = GlobeModel(result = Result(), isAccountEmpty = true)
+        val globeModel = GlobeModel(dotData = DotData(), isAccountEmpty = true)
         for (i in 0 until totalFillerDots) {
             globeDataList.add(globeModel)
         }
@@ -162,9 +162,9 @@ class GlobeViewModel(val callbacks: Callbacks) : AndroidViewModel(callbacks.fetc
     /**
      * Scramble the globeDataList so that accounts are in a random order in the list
      */
-    private fun randomizeList(list: ArrayList<Result>): ArrayList<Result> {
+    private fun randomizeList(list: ArrayList<DotData>): ArrayList<DotData> {
         val randomIntegers = randomize(list.size)
-        val target: ArrayList<Result> = arrayListOf()
+        val target: ArrayList<DotData> = arrayListOf()
         for (i in randomIntegers.indices) {
             target.add(list[randomIntegers[i]])
         }
@@ -357,10 +357,10 @@ class GlobeViewModel(val callbacks: Callbacks) : AndroidViewModel(callbacks.fetc
         imageViewPopup.x = offsetForScreenCoordinates().first - convertDpToPixels(X_AXIS_TRANSFORMATION_FOR_POPUP_IN_DIP)
         imageViewPopup.y = offsetForScreenCoordinates().second - convertDpToPixels(Y_AXIS_TRANSFORMATION_FOR_POPUP_IN_DIP)
         val drawableRes = when {
-            (dots[index].tag as GlobeModel).result.isRed -> {
+            (dots[index].tag as GlobeModel).dotData.isRed -> {
                 breachedPopup
             }
-            (dots[index].tag as GlobeModel).result.isGreen -> {
+            (dots[index].tag as GlobeModel).dotData.isGreen -> {
                 recentPopup
             }
             else -> {
@@ -437,10 +437,10 @@ class GlobeViewModel(val callbacks: Callbacks) : AndroidViewModel(callbacks.fetc
             dotFiller
         } else {
             when {
-                (imageView.tag as GlobeModel).result.isRed -> {
+                (imageView.tag as GlobeModel).dotData.isRed -> {
                     dotBreached
                 }
-                (imageView.tag as GlobeModel).result.isGreen -> {
+                (imageView.tag as GlobeModel).dotData.isGreen -> {
                     dotRecent
                 }
                 else -> {
@@ -470,10 +470,10 @@ class GlobeViewModel(val callbacks: Callbacks) : AndroidViewModel(callbacks.fetc
                 R.drawable.globe_dot_filler_back
             } else {
                 when {
-                    (imageView.tag as GlobeModel).result.isRed -> {
+                    (imageView.tag as GlobeModel).dotData.isRed -> {
                         R.drawable.globe_dot_breached_back
                     }
-                    (imageView.tag as GlobeModel).result.isGreen -> {
+                    (imageView.tag as GlobeModel).dotData.isGreen -> {
                         R.drawable.globe_dot_recent_back
                     }
                     else -> {
